@@ -9,8 +9,10 @@ on:
 jobs:
   generate-json:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Show environment info
         run: |
@@ -19,9 +21,9 @@ jobs:
           git diff --name-only ${{ github.sha }} ${{ github.sha }}~1 || echo "No previous commit"
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
 
       - name: Generate blogs.json
         run: node scripts/generate-blogs-json.js
