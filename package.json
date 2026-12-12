@@ -1,7 +1,20 @@
 {
-    "name": "phublog",
-    "scripts": {
-      "build": "node scripts/generate-blogs-json.js"
-    },
-    "type": "module"
+  "name": "phublog",
+  "scripts": {
+    "build": "node scripts/generate-blogs-json.js",
+    "check": "node --check scripts/generate-blogs-json.js && node scripts/check-blogs.js"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PhuBlog \u2014 a lightweight static blog generated from Markdown posts and served via GitHub Pages (not an npm library).",
+  "license": "MIT",
+  "author": "phuchungbhutia",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phuchungbhutia/PhuBlog.git"
+  },
+  "engines": {
+    "node": ">=18"
   }
+}
