@@ -30,5 +30,12 @@ Every problem hit while building/running PhuBlog, with cause and the fix that sh
 - **Cause:** This machine has more than one logged-in GitHub account; `gh` only uses the active one.
 - **Fix:** `gh auth switch --user phuchungbhutia`, then confirm with `gh auth status` (owner = Active: true) and `gh api user --jq .login` before any push.
 
+## 4. 8. Template redesign (elejeune-style dark theme)
+### 8.1 Duplicate post-title heading survived `stripFrontMatter()` on CRLF posts
+- **Problem:** After the redesign, every article showed the post title twice (page `<h2>` plus the post's own `# Title` heading), even though `stripFrontMatter()` was supposed to drop the leading heading when it equals the title.
+- **Cause:** The post files use CRLF line endings. The heading test `/^#\s+(.*)$/` never matched because `.` excludes `\r` and `$` then cannot reach end-of-line past the trailing CR — the captured title kept its `\r` and the regex failed silently.
+- **Fix:** Trim the candidate line before matching (`lines[i].trim()`), which also drops the CR. Verified in-browser: the article now starts with the body text and the first real section heading.
+- **Also in this pass:** posts gained optional `date:`/`tags:` front matter (dates taken from git history, not invented) and `scripts/generate-blogs-json.js` copies them into `blogs.json` only when present, so older posts without them keep working.
+
 ---
-*Last updated 2026-12-12 alongside the repository audit/fix pass (manifests, license, CI lint, templated README, fresh-clone verification). Add an entry whenever a problem costs more than 15 minutes to diagnose.*
+*Last updated 2026-12-16 alongside the elejeune-style template redesign (dark theme, post cards with date/tags, CRLF heading fix). Add an entry whenever a problem costs more than 15 minutes to diagnose.*

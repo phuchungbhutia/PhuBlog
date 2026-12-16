@@ -1,6 +1,8 @@
 title: JavaScript Basics - A Beginner's Guide
 category: Programming
 description: Learn the fundamental concepts of JavaScript including variables, data types, functions, and control flow in this beginner-friendly guide.
+date: 2025-05-17
+tags: JavaScript, Web Development, Beginner
 
 ---
 

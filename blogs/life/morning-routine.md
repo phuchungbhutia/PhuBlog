@@ -1,6 +1,8 @@
 title: The Ultimate Morning Routine for a Productive Day
 category: Lifestyle
 description: Discover how to build an effective morning routine that boosts your energy, focus, and productivity throughout the day.
+date: 2025-05-17
+tags: Productivity, Habits, Lifestyle
 
 ---
 

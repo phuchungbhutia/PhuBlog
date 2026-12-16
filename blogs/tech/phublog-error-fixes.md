@@ -1,6 +1,8 @@
 title: Common Errors in Building PhuBlog & How to Fix Them
 category: Development
 description: A detailed guide covering common errors faced while building the PhuBlog project and step-by-step solutions to fix them.
+date: 2025-05-17
+tags: Node.js, GitHub Pages, Debugging
 
 ---
 

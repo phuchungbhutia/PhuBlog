@@ -35,8 +35,22 @@ function extractMetadata(content) {
     if (line.startsWith('title:')) meta.title = line.replace('title:', '').trim();
     if (line.startsWith('category:')) meta.category = line.replace('category:', '').trim();
     if (line.startsWith('description:')) meta.description = line.replace('description:', '').trim();
+    // Optional card metadata (YYYY-MM-DD date and comma-separated tags).
+    if (line.startsWith('date:')) meta.date = line.replace('date:', '').trim();
+    if (line.startsWith('tags:')) {
+      meta.tags = line
+        .replace('tags:', '')
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter(Boolean);
+    }
   }
-  return meta.title && meta.category && meta.description ? meta : null;
+  const required = meta.title && meta.category && meta.description ? meta : null;
+  if (!required) return null;
+  // Keep blogs.json backwards-compatible: omit empty optionals.
+  if (Array.isArray(required.tags) && required.tags.length === 0) delete required.tags;
+  if (!required.date) delete required.date;
+  return required;
 }
 
 function toPosixPath(p) {

@@ -1,6 +1,8 @@
 title: How to Use Git - A Beginner's Guide
 category: Tech
 description: A comprehensive step-by-step guide to getting started with Git version control, covering installation, basic commands, branching, and workflows.
+date: 2025-05-17
+tags: Git, GitHub, Version Control
 
 ---
 

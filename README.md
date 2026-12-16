@@ -2,7 +2,7 @@
 
 **A lightweight static blog: Markdown posts in, a searchable GitHub Pages site out.**
 
-PhuBlog stores posts as Markdown files under `blogs/tech/` and `blogs/life/`, each starting with `title:`, `category:` and `description:` lines. A small dependency-free Node script (`scripts/generate-blogs-json.js`, ESM) collects that front matter into `blogs.json`, which `index.html` loads to render recent posts, top posts, categories and a live search box — plus an in-page post viewer, and separate About and Contact pages. A GitHub Actions workflow regenerates `blogs.json` on every push to `main`.
+PhuBlog stores posts as Markdown files under `blogs/tech/` and `blogs/life/`, each starting with `title:`, `category:` and `description:` lines (plus optional `date:` and comma-separated `tags:` lines for the post cards). A small dependency-free Node script (`scripts/generate-blogs-json.js`, ESM) collects that front matter into `blogs.json`, which `index.html` loads to render a single-page dark-themed site — hero, about cards, searchable/filterable post cards, category cards and contact cards — plus an in-page post viewer, and separate About and Contact pages sharing the same theme. A GitHub Actions workflow regenerates `blogs.json` on every push to `main`.
 
 [![Lint](https://github.com/phuchungbhutia/PhuBlog/actions/workflows/lint.yml/badge.svg)](https://github.com/phuchungbhutia/PhuBlog/actions/workflows/lint.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -34,9 +34,9 @@ PhuBlog stores posts as Markdown files under `blogs/tech/` and `blogs/life/`, ea
 There is no framework and no build-time templating: the browser does the work. `scripts/generate-blogs-json.js` recursively finds `.md` files under `blogs/`, reads the first ten lines for `title:`/`category:`/`description:`, skips files missing any of them, and writes `blogs.json` entries with a `./blogs/...` file path. `index.html` fetches that JSON and renders the listing sections; the workflow (`.github/workflows/generate-blogs-json.yml`) re-runs the generator on push and commits `blogs.json` back if it changed. `.nojekyll` stops Pages from processing the tree with Jekyll.
 
 ## Features
-- **Markdown posts with front matter** — `title:`, `category:`, `description:` in the first lines of each file under `blogs/tech/` or `blogs/life/`.
+- **Markdown posts with front matter** — `title:`, `category:`, `description:` in the first lines of each file under `blogs/tech/` or `blogs/life/`, with optional `date:` (YYYY-MM-DD) and `tags:` (comma-separated) lines that the generator copies into `blogs.json` when present.
 - **Generated index** — `blogs.json` produced by `scripts/generate-blogs-json.js` (`npm run build`), Node standard library only.
-- **Searchable home page** — live filtering by title, Recent/Top sections and expandable categories in `index.html` (styled by `assets/css/style.css`).
+- **Searchable single-page home** — dark elejeune-style theme in `index.html` + `assets/css/style.css`: fixed header, right-rail section navigator, hero, about/interest cards, live search + category-pill filtering of post cards (date, tags, "Read More"), and category cards with post counts.
 - **In-page viewer + About/Contact** — posts open without a full page reload model described in the original README; `about.html` and `contact.html` are separate static pages.
 - **Auto-indexing workflow** — pushes to `main` regenerate and commit `blogs.json` automatically.
 - **Contract check** — `npm run check` (`scripts/check-blogs.js`) verifies every Markdown file is indexed and every JSON entry's file exists.
