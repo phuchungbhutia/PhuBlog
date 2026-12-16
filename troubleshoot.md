@@ -47,6 +47,12 @@ Every problem hit while building/running PhuBlog, with cause and the fix that sh
 - **Cause:** Upstream template type mismatches at the pinned Astro/TS versions.
 - **Fix:** Kept CI to what deploys need: the template's build/biome workflows were removed and only the Pages deploy workflow (install + `pnpm build`) remains. `pnpm astro check` is documented in the README as currently-red for pre-existing reasons; fix or upgrade the template before re-enabling it as a gate.
 
+### 9.4 Bulk import of 221 posts from phuchungbhutia.github.io
+- **Problem:** Copying another Hugo-style blog (`content/posts/*.md`, YAML front matter with `date`/`categories`/`summary`/`ShowToc`) into Fuwari's schema (`published`, single `category`, `tags`) without breaking the build or mangling 221 files by hand.
+- **Cause:** Schema differences: source allows multiple `categories`, optional `summary` instead of `description`, Hugo shortcode syntax in some bodies, one file with no front matter at all, and one filename containing `=` (unsafe in URLs).
+- **Fix:** One-off conversion script: `date` → `published` (date part only), `description` falling back to `summary`, first category kept (215/221 posts had more than one — the rest of their categories are dropped, tags are preserved), duplicate `# Title` headings stripped, `=` in filenames replaced with `-`, and the single frontmatter-less post given a title from its first heading and a date from its filename prefix (`2026-08-04-ai.md` → "Introduction", 2026-08-04). 20 posts contain Hugo `{{ }}` shortcode-like text which now renders literally — bodies were otherwise left untouched. No local image assets needed copying (the only image references in the corpus are placeholder paths inside one post's examples).
+- **Verification:** `pnpm build` passes with all 225 posts (Pagefind indexed 226 pages incl. About); homepage pagination, an imported post, and the handled frontmatter-less post checked in a local preview.
+
 ## 5. 8. Template redesign (elejeune-style dark theme)
 ### 8.1 Duplicate post-title heading survived `stripFrontMatter()` on CRLF posts
 - **Problem:** After the redesign, every article showed the post title twice (page `<h2>` plus the post's own `# Title` heading), even though `stripFrontMatter()` was supposed to drop the leading heading when it equals the title.
@@ -55,4 +61,4 @@ Every problem hit while building/running PhuBlog, with cause and the fix that sh
 - **Also in this pass:** posts gained optional `date:`/`tags:` front matter (dates taken from git history, not invented) and `scripts/generate-blogs-json.js` copies them into `blogs.json` only when present, so older posts without them keep working.
 
 ---
-*Last updated 2026-12-16 alongside the Fuwari/Astro migration (content conversion, Pages Actions deploy, `@apply` flake fix, upstream-check-error note). The elejeune-style redesign (§8) shipped earlier the same day and was superseded by the Fuwari migration (§9). Add an entry whenever a problem costs more than 15 minutes to diagnose.*
+*Last updated 2026-12-16 alongside the Fuwari/Astro migration (content conversion, Pages Actions deploy, `@apply` flake fix, upstream-check-error note) and the bulk import of 221 posts from phuchungbhutia.github.io (§9.4). The elejeune-style redesign (§8) shipped earlier the same day and was superseded by the Fuwari migration (§9). Add an entry whenever a problem costs more than 15 minutes to diagnose.*

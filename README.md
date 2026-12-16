@@ -51,7 +51,7 @@ remains in git history (`ddb0eaf` and earlier).
 - **Full-text search** — Pagefind index generated at build (`pnpm build` runs `pagefind --site dist`).
 - **Light/dark modes** with a theme-color picker (hue in `src/config.ts`), RSS feed (`/rss.xml`), and sitemap.
 - **Expressive Code** code blocks, GitHub-flavored Markdown, admonitions and repository cards in posts.
-- **Four migrated posts** — the complete pre-migration catalogue (Git guide, JavaScript basics, PhuBlog error fixes, morning routine) converted with `date:` → `published:`.
+- **225 posts** — the 4 original PhuBlog posts plus 221 posts imported from [`phuchungbhutia.github.io`](https://github.com/phuchungbhutia/phuchungbhutia.github.io) (`content/posts/`), converted programmatically (`date:` → `published:`, first category kept; see `troubleshoot.md` §9.4).
 
 ## Tech Stack
 | Layer | Technology |
