@@ -30,7 +30,24 @@ Every problem hit while building/running PhuBlog, with cause and the fix that sh
 - **Cause:** This machine has more than one logged-in GitHub account; `gh` only uses the active one.
 - **Fix:** `gh auth switch --user phuchungbhutia`, then confirm with `gh auth status` (owner = Active: true) and `gh api user --jq .login` before any push.
 
-## 4. 8. Template redesign (elejeune-style dark theme)
+## 4. 9. Fuwari (Astro) migration
+### 9.1 Full-stack swap: static HTML + blogs.json generator → Astro/Fuwari
+- **Problem:** PhuBlog ran on a hand-rolled static pipeline (`blogs/**.md` → `scripts/generate-blogs-json.js` → hand-written `index.html` viewing). The Fuwari theme is an Astro app, so the whole stack had to be replaced, not just restyled.
+- **Cause:** Fuwari expects Astro content collections (`src/content/posts/` with YAML front matter: `title`, `published`, `description`, `tags`, `category`, `draft`), pnpm builds, and a GitHub Pages **Actions** source. None of that maps 1:1 onto the old custom `title:/category:/description:/date:/tags:` first-lines format.
+- **Fix:** Copied the Fuwari template (MIT, LICENSE preserved with the original notice plus a PhuBlog notice), configured `site`/`base: /PhuBlog/` in `astro.config.mjs` and title/profile/nav/banner in `src/config.ts`, converted all 4 posts programmatically from git history (`date:` → `published:`, stripped the duplicated `# Title` heading), deleted the old site files (`index.html`, `about.html`, `contact.html`, `blogs/`, `blogs.json`, `assets/`, generator/check scripts), and replaced the workflows with a single Pages deploy workflow. pnpm had to be installed globally (`npm install -g pnpm@9.14.4`) because Node 26 no longer bundles corepack.
+- **Verification:** `pnpm install --frozen-lockfile` + `pnpm build` pass; home, a post page (code blocks/TOC), and `/about/` verified in the browser via `pnpm preview` under the `/PhuBlog/` base.
+
+### 9.2 Flaky build: `@apply link` in markdown.css intermittently fails
+- **Problem:** `pnpm build` sometimes failed with `The 'link' class does not exist` pointing at `src/styles/markdown.css`, and sometimes succeeded with no changes in between (reproduced on the pristine template too).
+- **Cause:** `markdown.css` used the custom `link` component class (defined in `main.css` under `@layer components`, itself built on another custom class). Whether Tailwind resolves it depends on CSS processing order, so the build was a coin flip — unacceptable for CI deploys.
+- **Fix:** Expanded that one `@apply` in `markdown.css` to the plain utilities behind `link`/`expand-animation`, so the file no longer depends on cross-file custom-class resolution. Verified with consecutive successful builds.
+
+### 9.3 `pnpm astro check` fails on the untouched template (2 pre-existing errors)
+- **Problem:** `astro check` reports 2 type errors in template files (`Navbar.astro` `client:only` prop typing; `archive.astro` `PostForList[]` vs `Post[]`) — identical output on a pristine Fuwari clone, so they are upstream issues, not migration damage.
+- **Cause:** Upstream template type mismatches at the pinned Astro/TS versions.
+- **Fix:** Kept CI to what deploys need: the template's build/biome workflows were removed and only the Pages deploy workflow (install + `pnpm build`) remains. `pnpm astro check` is documented in the README as currently-red for pre-existing reasons; fix or upgrade the template before re-enabling it as a gate.
+
+## 5. 8. Template redesign (elejeune-style dark theme)
 ### 8.1 Duplicate post-title heading survived `stripFrontMatter()` on CRLF posts
 - **Problem:** After the redesign, every article showed the post title twice (page `<h2>` plus the post's own `# Title` heading), even though `stripFrontMatter()` was supposed to drop the leading heading when it equals the title.
 - **Cause:** The post files use CRLF line endings. The heading test `/^#\s+(.*)$/` never matched because `.` excludes `\r` and `$` then cannot reach end-of-line past the trailing CR — the captured title kept its `\r` and the regex failed silently.
@@ -38,4 +55,4 @@ Every problem hit while building/running PhuBlog, with cause and the fix that sh
 - **Also in this pass:** posts gained optional `date:`/`tags:` front matter (dates taken from git history, not invented) and `scripts/generate-blogs-json.js` copies them into `blogs.json` only when present, so older posts without them keep working.
 
 ---
-*Last updated 2026-12-16 alongside the elejeune-style template redesign (dark theme, post cards with date/tags, CRLF heading fix). Add an entry whenever a problem costs more than 15 minutes to diagnose.*
+*Last updated 2026-12-16 alongside the Fuwari/Astro migration (content conversion, Pages Actions deploy, `@apply` flake fix, upstream-check-error note). The elejeune-style redesign (§8) shipped earlier the same day and was superseded by the Fuwari migration (§9). Add an entry whenever a problem costs more than 15 minutes to diagnose.*
