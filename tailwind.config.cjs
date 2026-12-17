@@ -6,7 +6,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Roboto", "sans-serif", ...defaultTheme.fontFamily.sans],
+        sans: ["'IBM Plex Sans'", "sans-serif", ...defaultTheme.fontFamily.sans],
+        mono: ["'IBM Plex Mono'", "ui-monospace", "monospace"],
       },
     },
   },

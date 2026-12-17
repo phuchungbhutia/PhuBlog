@@ -1,10 +1,13 @@
 # PhuBlog
 
-**A personal blog on code, tools and everyday habits — built with Astro + the Fuwari theme.**
+**A personal blog on code, tools and everyday habits — built with Astro + Fuwari, with a Folio Lite-style homepage.**
 
 PhuBlog is a static blog powered by [Astro](https://astro.build) with the
-[Fuwari](https://github.com/saicaca/fuwari) theme (banner hero, sidebar profile,
-archive, search, table of contents, RSS). Posts are Markdown files in
+[Fuwari](https://github.com/saicaca/fuwari) blog engine (archive, search, table of
+contents, RSS) and a homepage restyled after the
+[Folio Lite](https://github.com/kastratidev/folio-lite) portfolio (calm single-page
+hero/about/selected-posts/contact flow, warm paper palette, Bricolage Grotesk + IBM Plex
+type). Posts are Markdown files in
 `src/content/posts/` with YAML front matter; the site is built with `pnpm` and deployed
 to GitHub Pages by GitHub Actions on every push to `main`.
 
@@ -46,7 +49,7 @@ The previous `blogs/` + generator workflow was removed in the migration; the old
 remains in git history (`ddb0eaf` and earlier).
 
 ## Features
-- **Fuwari theme** — banner hero, floating navbar, sidebar profile/tags/categories, archive page, post pages with TOC and prev/next navigation.
+- **Fuwari engine, Folio Lite homepage** — the home page (no sidebar, no banner image) opens with a folio-style hero, about section with topic pills, a "Selected posts" work grid (year, mono tag pills, Read-post buttons), and a contact section; inner post/archive pages keep Fuwari's sidebar and TOC.
 - **Markdown posts with YAML front matter** — `title`, `published`, `description`, `tags`, `category`, `draft` in `src/content/posts/*.md` (schema in `src/content/config.ts`).
 - **Full-text search** — Pagefind index generated at build (`pnpm build` runs `pagefind --site dist`).
 - **Light/dark modes** with a theme-color picker (hue in `src/config.ts`), RSS feed (`/rss.xml`), and sitemap.

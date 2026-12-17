@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import Pagination from "../components/control/Pagination.astro";
 import PostPage from "../components/PostPage.astro";
+import { profileConfig, siteConfig } from "../config";
 import { PAGE_SIZE } from "../constants/constants";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 import { getSortedPosts } from "../utils/content-utils";
@@ -15,9 +16,112 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props;
 
 const len = page.data.length;
+const isFirstPage = page.currentPage === 1;
+
+let topCategories: string[] = [];
+if (isFirstPage) {
+	const allPosts = await getSortedPosts();
+	const counts = new Map<string, number>();
+	for (const post of allPosts) {
+		if (post.data.category) {
+			counts.set(post.data.category, (counts.get(post.data.category) ?? 0) + 1);
+		}
+	}
+	topCategories = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([name]) => name);
+}
+
+const eyebrowClass = "flex items-center gap-3";
+const eyebrowLineClass = "inline-block h-px w-8 bg-[var(--primary)]";
+const eyebrowTextClass = "font-mono text-xs uppercase tracking-[0.2em] text-black/50 dark:text-white/50";
+const sectionClass = "border-t border-black/10 dark:border-white/10 px-6 py-10 md:px-10 md:py-16";
+const filledPillClass = "inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 font-medium text-white transition hover:opacity-80 dark:bg-white dark:text-black";
+const outlinePillClass = "inline-flex items-center gap-2 rounded-full border border-black/25 px-6 py-3 font-medium transition hover:border-[var(--primary)] dark:border-white/25";
 ---
 
-<MainGridLayout>
-    <PostPage page={page}></PostPage>
+<MainGridLayout showSidebar={false}>
+    {isFirstPage && (
+        <>
+            <!-- Hero -->
+            <section class="px-6 pb-10 pt-10 md:px-10 md:pb-14 md:pt-16">
+                <p class={eyebrowClass}>
+                    <span class={eyebrowLineClass}></span>
+                    <span class={eyebrowTextClass}>{profileConfig.name} · {siteConfig.subtitle}</span>
+                </p>
+                <h1 class="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
+                    Notes on code, tools and <span class="text-[var(--primary)]">everyday habits</span>.
+                </h1>
+                <p class="mt-6 max-w-2xl text-lg text-black/60 dark:text-white/60">
+                    I write beginner-friendly guides on Git, JavaScript, Linux and building static sites — collected here alongside notes on AI tools and daily workflows. Below are a few recent posts and a way to reach me.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#work" class={filledPillClass}>See my work <span aria-hidden="true">→</span></a>
+                    <a href="#contact" class={outlinePillClass}>Get in touch</a>
+                </div>
+            </section>
+
+            <!-- About -->
+            <section id="about" class={sectionClass}>
+                <p class={eyebrowClass}>
+                    <span class={eyebrowLineClass}></span>
+                    <span class={eyebrowTextClass}>About</span>
+                </p>
+                <div class="mt-4 grid gap-8 md:grid-cols-[1fr_2fr]">
+                    <h2 class="text-3xl font-semibold leading-tight md:text-4xl">A little about this blog</h2>
+                    <div>
+                        <p class="text-lg text-black/70 dark:text-white/70">
+                            PhuBlog is a personal blog about code, tools and everyday habits — beginner-friendly guides on Git, JavaScript, building static sites, and the small routines that make the workday better, written by {profileConfig.name}.
+                        </p>
+                        <p class="mt-4 text-lg text-black/70 dark:text-white/70">
+                            Everything here started as something I had to figure out myself — documenting it is how it sticks. New posts land in the archive as I learn them.
+                        </p>
+                        {topCategories.length > 0 && (
+                            <>
+                                <p class="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-black/45 dark:text-white/45">Topics I write about</p>
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    {topCategories.map((topic) => (
+                                        <span class="rounded-full border border-black/15 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-black/55 dark:border-white/15 dark:text-white/55">{topic}</span>
+                                    ))}
+                                </div>
+                            </>
+                        )}
+                    </div>
+                </div>
+            </section>
+        </>
+    )}
+
+    <!-- Work / posts -->
+    <div id="work" class={isFirstPage ? sectionClass : "px-6 py-10 md:px-10 md:py-16"}>
+        {isFirstPage && (
+            <div class="mb-8">
+                <p class={eyebrowClass}>
+                    <span class={eyebrowLineClass}></span>
+                    <span class={eyebrowTextClass}>Work</span>
+                </p>
+                <h2 class="mt-4 text-3xl font-semibold md:text-4xl">Selected posts</h2>
+                <p class="mt-3 text-black/60 dark:text-white/60">A few recent things I have written — the archive has everything.</p>
+            </div>
+        )}
+        <PostPage page={page}></PostPage>
+    </div>
+
     <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
+
+    {isFirstPage && (
+        <!-- Contact -->
+        <section id="contact" class={sectionClass + " scroll-mt-24"}>
+            <p class={eyebrowClass}>
+                <span class={eyebrowLineClass}></span>
+                <span class={eyebrowTextClass}>Contact</span>
+            </p>
+            <h2 class="mt-4 text-3xl font-semibold md:text-4xl">Have a question, or just want to say hi?</h2>
+            <p class="mt-4 max-w-2xl text-lg text-black/60 dark:text-white/60">
+                Tell me what you are working on, or ask about anything you read here. I usually reply within a couple of days.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a href="mailto:contact@phublog.com" class={filledPillClass}>Write an email</a>
+                <span class="font-mono text-sm text-black/50 dark:text-white/50">contact@phublog.com</span>
+            </div>
+        </section>
+    )}
 </MainGridLayout>
