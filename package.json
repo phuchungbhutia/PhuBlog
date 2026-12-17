@@ -2,6 +2,15 @@
   "name": "phublog",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "description": "PhuBlog — personal blog on code, tools and everyday habits (Astro + Fuwari engine, Folio Lite-style homepage).",
+  "license": "MIT",
+  "homepage": "https://phuchungbhutia.github.io/PhuBlog/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phuchungbhutia/PhuBlog.git"
+  },
+  "author": "Phuchung Bhutia <https://github.com/phuchungbhutia>",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

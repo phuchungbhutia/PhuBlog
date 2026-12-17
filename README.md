@@ -60,7 +60,7 @@ remains in git history (`ddb0eaf` and earlier).
 | Layer | Technology |
 |---|---|
 | Framework | Astro 5 (`astro.config.mjs`, `src/`) |
-| UI | Tailwind CSS 3, Svelte islands, Swup page transitions |
+| UI | Tailwind CSS 3, Svelte islands, Swup page transitions, Bricolage Grotesk + IBM Plex Sans/Mono (Google Fonts) |
 | Content | Astro content collections, Markdown + Expressive Code |
 | Search | Pagefind (build-time index in `dist/`) |
 | Hosting/CI | GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`), pnpm 9 |
@@ -80,7 +80,7 @@ public/                          # static assets copied as-is
 scripts/
   new-post.js                    # pnpm new-post <filename> helper
 src/
-  config.ts                      # site title, banner, profile, nav, theme hue
+  config.ts                      # site title, profile, nav, theme hue (banner disabled)
   content/
     config.ts                    # post/spec collection schemas
     posts/                       # blog posts (YAML front matter + Markdown)
@@ -136,13 +136,14 @@ Convention: [Conventional Commits](https://www.conventionalcommits.org/) — `fe
 ## Tutorials & Use Cases
 1. **Publish a post** — add `src/content/posts/my-post.md` with YAML front matter (`title`, `published`, `description`, `tags`, `category`), run `pnpm build`, push to `main`, and watch the deploy workflow publish it.
 2. **Change the site identity** — edit `src/config.ts` (title, subtitle, banner image, avatar, profile links, nav links, theme hue), then rebuild.
-3. **Replace the banner/avatar** — drop new images in `src/assets/images/` and point `banner.src` / `profile.avatar` in `src/config.ts` at them (the shipped demo images are template placeholders).
+3. **Replace the avatar** — drop a new image in `src/assets/images/` and point `profile.avatar` in `src/config.ts` at it (the shipped demo avatar is a template placeholder). The image banner stays disabled for the folio-style text hero; set `banner.enable: true` in `src/config.ts` to bring it back.
 
 ## Resources
 - [Fuwari template](https://github.com/saicaca/fuwari) and its [live demo](https://fuwari.vercel.app)
+- [Folio Lite template](https://github.com/kastratidev/folio-lite) and its [live demo](https://kastratidev.github.io/folio-lite/) (homepage style reference)
 - [Astro deployment docs](https://docs.astro.build/en/guides/deploy/)
 - [GitHub Pages Actions docs](https://docs.github.com/en/actions/deployment/deploying-to-github-pages)
-- Project [troubleshooting log](troubleshoot.md) — migration traps (base path, `@apply` flake, upstream check errors).
+- Project [troubleshooting log](troubleshoot.md) — migration traps (base path, `@apply` flake, upstream check errors, folio-restyle gotchas).
 
 ## GitHub Stats
 [![Stars](https://img.shields.io/github/stars/phuchungbhutia/PhuBlog?style=social)](https://github.com/phuchungbhutia/PhuBlog/stargazers)
@@ -167,5 +168,6 @@ MIT — see [LICENSE](LICENSE), which preserves the upstream Fuwari MIT notice (
 
 ## Acknowledgments
 - [Fuwari](https://github.com/saicaca/fuwari) by saicaca — the Astro blog template this site is built on (MIT, see [LICENSE](LICENSE)).
+- [Folio Lite](https://github.com/kastratidev/folio-lite) — homepage layout/palette inspiration; the homepage markup in this repo is original Astro code.
 - [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), [Pagefind](https://pagefind.app), and the other open-source projects in `package.json`.
 - The pre-migration static site (git history) — its four posts and content carried over unchanged.
